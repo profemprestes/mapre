@@ -1,0 +1,6 @@
+[credential "https://github.com"]
+	helper = 
+	helper = !'/opt/antigravity/plugins/github/skills/github/scripts/gh' auth git-credential
+[user]
+	name = Profe Matias Prestes
+	email = 200821034+profemprestes@users.noreply.github.com

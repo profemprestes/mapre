@@ -116,7 +116,7 @@ async function ensureProjectsSeeded() {
 
 const app = express();
 app.use(express.json({ limit: '64kb' }));
-app.use(express.static(join(__dirname, 'public')));
+app.use(express.static(join(__dirname, 'dist')));
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });

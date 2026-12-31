@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Mapre — Matías Prestes | Desarrollo Web, Datos &amp; Soluciones Digitales</title>
+  <meta name="description" content="Portafolio profesional de Matías Prestes (Mapre). Desarrollo web moderno, bases de datos SQL, e-commerce y plataformas digitales en Uruguay.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mapre — Matías Prestes | Desarrollo Web, Datos &amp; Tecnología">
+  <meta property="og:description" content="Desarrollo web, e-commerce, analítica y plataformas digitales de alto impacto en Uruguay.">
+  <meta property="og:image" content="https://mapre-uy.cloud.run/assets/banner-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/mapre-isotipo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Tektur:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio de Mapre">
+        <span class="brand-logo-wrap">
+          <img src="/assets/mapre-isotipo.png" alt="" width="34" height="34" class="brand-logo">
+        </span>
+        <span>MAPRE</span>
+      </a>
+
+      <div class="header-controls">
+        <nav aria-label="Navegación principal" class="nav-links">
+          <a href="#presentacion">Estudio</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#contacto" class="nav-cta">Iniciar proyecto</a>
+        </nav>
+
+        <button type="button" id="theme-toggle" class="theme-toggle">
+          <span class="theme-option-dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="visually-hidden">Cambiar a tema oscuro</span>
+          </span>
+          <span class="theme-option-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="visually-hidden">Cambiar a tema claro</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="drawer-open"
+          class="drawer-open-btn"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="mobile-drawer" aria-label="Menú de navegación móvil">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Navegación móvil">
+        <div class="Drawer-header">
+          <a href="#inicio" class="brand drawer-brand" aria-label="Inicio de Mapre">
+            <span class="brand-logo-wrap">
+              <img src="/assets/mapre-isotipo.png" alt="" width="32" height="32" class="brand-logo">
+            </span>
+            <span>MAPRE</span>
+          </a>
+          <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Cerrar menú" autofocus>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="Drawer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#presentacion">Estudio</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#contacto" class="drawer-cta">Iniciar proyecto</a></li>
+        </ul>
+
+        <div class="Drawer-footer">
+          <a href="https://profemapre.vercel.app/" target="_blank" rel="noopener noreferrer">Portal ProfeMapre</a>
+          <a href="https://github.com/profemprestes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="contenido">
+    <!-- 1. Hero Terrain -->
+    <section id="inicio" class="hero-stage">
+      <div id="hero-canvas-wrap" class="canvas-backdrop"></div>
+      <div class="hero-overlay">
+        <div class="container hero-center">
+          <div class="hero-author-pill">
+            <img src="/assets/matias-perfil.jpg" alt="Matías Prestes" width="40" height="40" class="hero-mini-avatar" fetchpriority="high">
+            <span class="mono-label">Matías Prestes · Uruguay · Agenda Abierta</span>
+          </div>
+
+          <h1 class="hero-display">MAPRE</h1>
+          <p class="hero-sub">
+            Desarrollo Web, Datos &amp; Soluciones Digitales. Ingeniería de alto impacto para convertir visitas en clientes.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contacto" class="neon-pill">Iniciar Proyecto</a>
+            <a href="#proyectos" class="btn btn-secondary">Ver Casos Reales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Showcase Frame (16:9 with corner brackets + pulsing play) -->
+    <section id="presentacion" class="section showcase-section">
+      <div class="container">
+        <div class="section-head-single">
+          <span class="mono-label">Arquitectura &amp; Enfoque</span>
+          <h2>Diseñado para velocidad y conversión</h2>
+          <p class="section-sub">Cada proyecto combina interfaces nítidas, bases de datos sólidas y despliegue listo para escalar.</p>
+        </div>
+
+        <div class="showcase-frame" id="showcase-frame">
+          <span class="corner-bracket tl" aria-hidden="true"></span>
+          <span class="corner-bracket tr" aria-hidden="true"></span>
+          <span class="corner-bracket bl" aria-hidden="true"></span>
+          <span class="corner-bracket br" aria-hidden="true"></span>
+
+          <div id="showcase-poster" class="showcase-poster">
+            <img
+              src="/assets/banner-hero.jpg"
+              alt="Vista previa de arquitectura digital y analítica Mapre"
+              width="1280"
+              height="720"
+              loading="lazy"
+              class="showcase-img"
+            >
+            <button type="button" id="showcase-play" class="showcase-play-btn" aria-label="Ver detalles de arquitectura Mapre">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+            </button>
+          </div>
+
+          <div id="showcase-reel" class="showcase-reel" hidden>
+            <div class="reel-grid">
+              <div class="reel-card">
+                <span class="mono-label">01 / Diagnóstico</span>
+                <h3>Claridad desde el día uno</h3>
+                <p>Definimos métricas de negocio, arquitectura SQL y flujos de usuario antes de escribir código.</p>
+              </div>
+              <div class="reel-card">
+                <span class="mono-label">02 / Ingeniería</span>
+                <h3>Next.js, TypeScript &amp; Cloud</h3>
+                <p>Interfaces accesibles, animaciones fluidas a 60fps y backends seguros en Google Cloud.</p>
+              </div>
+              <div class="reel-card">
+                <span class="mono-label">03 / Resultados</span>
+                <h3>Entrega en producción</h3>
+                <p>SEO técnico, formularios conectados a base de datos y respuesta directa en menos de 24 h.</p>
+              </div>
+            </div>
+            <button type="button" id="showcase-close" class="btn btn-secondary">Volver a la vista previa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Proyectos (Horizontal Scroll-Snap + Pixel Stat Bars) -->
+    <section id="proyectos" class="section projects-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Portafolio Real</span>
+            <h2>Proyectos seleccionados</h2>
+            <p class="section-sub">Deslizá horizontalmente o filtrá por disciplina para explorar cada caso.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filtrar proyectos por disciplina">
+            <button type="button" class="filter-btn is-active" data-filter="Todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="Web Apps" aria-pressed="false">Web Apps</button>
+            <button type="button" class="filter-btn" data-filter="E-commerce" aria-pressed="false">E-commerce</button>
+            <button type="button" class="filter-btn" data-filter="EdTech" aria-pressed="false">EdTech</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-rail" aria-live="polite">
+          <p class="loading-state">Cargando proyectos destacados...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Servicios / Capacidades (Tracklist + 32-bar animated waveform) -->
+    <section id="servicios" class="section services-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Capacidades Técnicas</span>
+            <h2>Servicios &amp; Stack</h2>
+            <p class="section-sub">Pasá el cursor por cada especialidad o presioná <kbd>M</kbd> para activar la vista previa interactiva.</p>
+          </div>
+          <button type="button" id="waveform-toggle" class="btn btn-secondary" aria-pressed="false">
+            Activar vista previa (M)
+          </button>
+        </div>
+
+        <ol id="services-list" class="services-tracklist">
+          <li class="track-row reveal-item" data-track="0">
+            <div class="track-info">
+              <span class="track-num">01</span>
+              <div>
+                <h3>Aplicaciones Web Full-Stack</h3>
+                <p>Next.js, TypeScript, Node.js y APIs REST rápidas y escalables.</p>
+              </div>
+            </div>
+            <div class="track-waveform" aria-hidden="true"></div>
+            <button type="button" class="track-action" aria-label="Resaltar Aplicaciones Web Full-Stack">Explorar</button>
+          </li>
+          <li class="track-row reveal-item" data-track="1">
+            <div class="track-info">
+              <span class="track-num">02</span>
+              <div>
+                <h3>Bases de Datos &amp; SQL</h3>
+                <p>Modelado relacional, Firestore, consultas optimizadas y seguridad.</p>
+              </div>
+            </div>
+            <div class="track-waveform" aria-hidden="true"></div>
+            <button type="button" class="track-action" aria-label="Resaltar Bases de Datos y SQL">Explorar</button>
+          </li>
+          <li class="track-row reveal-item" data-track="2">
+            <div class="track-info">
+              <span class="track-num">03</span>
+              <div>
+                <h3>E-commerce &amp; Landings</h3>
+                <p>Tiendas y páginas enfocadas en velocidad, SEO y captación de clientes.</p>
+              </div>
+            </div>
+            <div class="track-waveform" aria-hidden="true"></div>
+            <button type="button" class="track-action" aria-label="Resaltar E-commerce y Landings">Explorar</button>
+          </li>
+          <li class="track-row reveal-item" data-track="3">
+            <div class="track-info">
+              <span class="track-num">04</span>
+              <div>
+                <h3>EdTech, Robótica &amp; Formación</h3>
+                <p>Plataformas educativas interactivas y capacitación técnica para equipos.</p>
+              </div>
+            </div>
+            <div class="track-waveform" aria-hidden="true"></div>
+            <button type="button" class="track-action" aria-label="Resaltar EdTech y Formación">Explorar</button>
+          </li>
+          <li class="track-row reveal-item" data-track="4">
+            <div class="track-info">
+              <span class="track-num">05</span>
+              <div>
+                <h3>Despliegue en Cloud Run &amp; Vercel</h3>
+                <p>Infraestructura moderna, dominios personalizados y CI/CD automatizado.</p>
+              </div>
+            </div>
+            <div class="track-waveform" aria-hidden="true"></div>
+            <button type="button" class="track-action" aria-label="Resaltar Despliegue en Cloud">Explorar</button>
+          </li>
+          <li class="track-row reveal-item" data-track="5">
+            <div class="track-info">
+              <span class="track-num">06</span>
+              <div>
+                <h3>Analítica &amp; Dashboards</h3>
+                <p>Visualización de métricas deportivas, comerciales y en tiempo real.</p>
+              </div>
+            </div>
+            <div class="track-waveform" aria-hidden="true"></div>
+            <button type="button" class="track-action" aria-label="Resaltar Analítica y Dashboards">Explorar</button>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Respaldo Marquee -->
+    <section class="marquee-section" aria-label="Respaldo y trayectoria">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <blockquote class="marquee-item">
+            <p>“Más de 10 años formando talento tecnológico en UTU y Secundaria.”</p>
+            <cite>Docencia IT · Uruguay</cite>
+          </blockquote>
+          <blockquote class="marquee-item">
+            <p>“80+ repositorios públicos en TypeScript, Next.js, SQL y Robótica.”</p>
+            <cite>GitHub @profemprestes</cite>
+          </blockquote>
+          <blockquote class="marquee-item">
+            <p>“Entregas rápidas, código limpio y trato directo de principio a fin.”</p>
+            <cite>Mapre Soluciones</cite>
+          </blockquote>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <blockquote class="marquee-item">
+            <p>“Más de 10 años formando talento tecnológico en UTU y Secundaria.”</p>
+            <cite>Docencia IT · Uruguay</cite>
+          </blockquote>
+          <blockquote class="marquee-item">
+            <p>“80+ repositorios públicos en TypeScript, Next.js, SQL y Robótica.”</p>
+            <cite>GitHub @profemprestes</cite>
+          </blockquote>
+          <blockquote class="marquee-item">
+            <p>“Entregas rápidas, código limpio y trato directo de principio a fin.”</p>
+            <cite>Mapre Soluciones</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre Mapre -->
+    <section id="sobre-mi" class="section about-section">
+      <div class="container about-layout">
+        <div class="about-copy reveal-item">
+          <div class="about-brand-lockup">
+            <img src="/assets/mapre-soluciones-logo.png" alt="Mapre Soluciones" width="200" height="112" loading="lazy" class="about-logo-wide">
+          </div>
+          <h2>Sobre Mapre</h2>
+          <p class="section-sub">
+            Soy Matías Prestes: combino más de una década enseñando programación, bases de datos SQL y robótica en Uruguay con el desarrollo de productos digitales a medida.
+          </p>
+          <p class="about-text">
+            Esa doble mirada me permite entender rápido el problema de cada cliente, explicar decisiones técnicas con transparencia y entregar software rápido y mantenible.
+          </p>
+          <div class="about-links">
+            <a href="https://profemapre.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Portal ProfeMapre</a>
+            <a href="https://github.com/profemprestes" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@profemprestes)</a>
+          </div>
+        </div>
+
+        <figure class="about-portrait-card reveal-item">
+          <img src="/assets/matias-perfil-dark.jpg" alt="Matías Prestes — Mapre Soluciones" width="520" height="520" loading="lazy" class="about-portrait-img">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. Contacto / Terrain Footer Stage -->
+    <section id="contacto" class="footer-terrain-stage">
+      <div id="footer-canvas-wrap" class="canvas-backdrop"></div>
+      <div class="footer-terrain-overlay">
+        <div class="container contact-layout">
+          <div class="contact-intro">
+            <span class="mono-label">Contacto Directo</span>
+            <h2 class="footer-cta-title">INICIAR PROYECTO</h2>
+            <p>
+              Contame qué necesitás construir y coordinamos una conversación. Respondo personalmente en menos de 24 horas hábiles.
+            </p>
+            <ul class="contact-promises">
+              <li>Propuesta clara de tiempos e inversión</li>
+              <li>Trato directo con Matías Prestes (Mapre)</li>
+              <li>Código limpio y propiedad total del proyecto</li>
+            </ul>
+          </div>
+
+          <form id="inquiry-form" class="contact-form" action="/api/inquiries" method="POST" novalidate aria-labelledby="form-heading">
+            <h3 id="form-heading" class="visually-hidden">Formulario de consulta de proyecto</h3>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Sitio web</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="name">Nombre completo <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                minlength="2"
+                maxlength="100"
+                autocomplete="name"
+                enterkeyhint="next"
+                data-error="name-error"
+              >
+              <div id="name-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Ingresá tu nombre completo (mínimo 2 caracteres).
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+              <span id="email-hint" class="hint">Formato: nombre@empresa.com</span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                maxlength="150"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                aria-describedby="email-hint"
+                data-error="email-error"
+              >
+              <div id="email-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Ingresá un correo válido como nombre@empresa.com.
+              </div>
+            </div>
+
+            <fieldset class="field-group">
+              <legend>Tipo de proyecto <span aria-hidden="true">*</span></legend>
+              <div class="radio-pills">
+                <label class="radio-pill">
+                  <input type="radio" name="projectType" value="Landing Page" checked required>
+                  <span>Landing Page</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="projectType" value="Web App" required>
+                  <span>Web App</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="projectType" value="E-commerce" required>
+                  <span>E-commerce</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="projectType" value="Consultoría" required>
+                  <span>Consultoría</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="budget">Presupuesto estimado <span aria-hidden="true">*</span></label>
+              <select id="budget" name="budget" required data-error="budget-error">
+                <option value="">Seleccioná un rango</option>
+                <option value="USD 1.500 – 3.000">USD 1.500 – 3.000</option>
+                <option value="USD 3.000 – 6.000">USD 3.000 – 6.000</option>
+                <option value="USD 6.000 – 12.000">USD 6.000 – 12.000</option>
+                <option value="Más de USD 12.000">Más de USD 12.000</option>
+              </select>
+              <div id="budget-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Elegí un rango estimado para orientar la propuesta.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Detalles del proyecto <span aria-hidden="true">*</span></label>
+              <span id="message-hint" class="hint">Contame objetivos, plazos ideales o referencias (mínimo 15 caracteres).</span>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                minlength="15"
+                maxlength="2000"
+                aria-describedby="message-hint"
+                data-error="message-error"
+              ></textarea>
+              <div id="message-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Escribí al menos 15 caracteres sobre lo que necesitás.
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+              Enviar consulta
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Mapre · Matías Prestes (Uruguay).</p>
+      <div class="footer-links">
+        <a href="https://profemapre.vercel.app/" target="_blank" rel="noopener noreferrer">ProfeMapre</a>
+        <a href="https://github.com/profemprestes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#inicio">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-top">
+        <span id="dialog-meta" class="dialog-meta"></span>
+        <button type="button" id="dialog-close" class="dialog-close" aria-label="Cerrar detalle del proyecto">
+          Cerrar
+        </button>
+      </div>
+      <h3 id="dialog-title" class="dialog-title"></h3>
+      <p id="dialog-summary" class="dialog-summary"></p>
+      <div class="dialog-blocks">
+        <div class="dialog-block">
+          <h4>El desafío</h4>
+          <p id="dialog-challenge"></p>
+        </div>
+        <div class="dialog-block">
+          <h4>Resultado e impacto</h4>
+          <p id="dialog-outcome"></p>
+        </div>
+      </div>
+      <div id="dialog-tags" class="project-tags"></div>
+      <div class="dialog-actions">
+        <a href="#contacto" id="dialog-cta" class="btn btn-primary">Quiero un resultado similar</a>
+        <a href="#" id="dialog-live-link" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" hidden>Ver proyecto / Código</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
