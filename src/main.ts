@@ -1,6 +1,7 @@
 import { initHeroNetwork } from './heroNetwork.ts';
 import { initFooterWave } from './footerWave.ts';
 import { initShowcase3D } from './showcase3d.ts';
+import { initChatWidget } from './chatWidget.ts';
 
 // 1. Theme-aware Three.js Scenes (Hero Data Network + Footer Topological Wave)
 const heroCanvasWrap = document.getElementById('hero-canvas-wrap');
@@ -12,6 +13,8 @@ const footerCanvasWrap = document.getElementById('footer-canvas-wrap');
 if (footerCanvasWrap) {
   initFooterWave(footerCanvasWrap);
 }
+
+initChatWidget();
 
 // 2. Two-state Light/Dark Theme Toggle + Browser Toolbar (theme-color) Sync
 const colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');

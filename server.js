@@ -195,6 +195,124 @@ app.post('/api/inquiries', async (req, res) => {
   }
 });
 
+const MAPRE_SYSTEM_PROMPT = `Eres el asistente virtual de MAPRE (Matías Prestes, Uruguay).
+Responde siempre en español rioplatense claro, breve (máximo 3-4 líneas) y orientado a ayudar a potenciales clientes.
+Datos reales:
+- Fundador: Matías Prestes, +10 años como profesor de Informática (UTU y Secundaria) y desarrollador Full-Stack en Uruguay.
+- Servicios: Aplicaciones Web (Next.js, TypeScript, Node.js), Bases de Datos SQL y Firestore, E-commerce, Plataformas EdTech/Robótica y despliegue en Cloud Run / Vercel.
+- Proyectos destacados: LUB Scouting Web (básquetbol), Fútbol en la Piel (e-commerce), Portal ProfeMapre (educación) y Clash Royale Estadísticas (API).
+- Presupuestos orientativos: Landings desde USD 1.500–3.000; Web Apps y E-commerce desde USD 3.000–6.000+. Respuesta directa en menos de 24 horas hábiles.
+- Si el usuario quiere cotizar o contratar, invítalo a completar el formulario de contacto en la web o dejar su nombre, correo y qué necesita construir.`;
+
+function getLocalMapreReply(rawMsg) {
+  const msg = rawMsg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  if (/(precio|costo|presupuesto|cuanto sale|tarifa|cotiz|valor|inversion)/.test(msg)) {
+    return {
+      reply:
+        'Los proyectos de Landing Page parten desde USD 1.500 – 3.000, y las Web Apps o tiendas E-commerce desde USD 3.000 – 6.000+ según alcance. Si me contás tu idea en el formulario, Matías te pasa una propuesta cerrada en menos de 24 h.',
+      suggestions: ['Quiero cotizar ahora', '¿Cuánto tarda una web?', 'Ver proyectos reales'],
+      action: 'scroll_contact',
+    };
+  }
+
+  if (/(tiempo|demora|plazo|cuando|tarda|semanas|dias)/.test(msg)) {
+    return {
+      reply:
+        'Una Landing Page profesional suele estar lista en 1 a 2 semanas; una Web App o E-commerce a medida lleva entre 3 y 6 semanas con entregas semanales visibles.',
+      suggestions: ['Consultar presupuesto', '¿Qué tecnologías usás?', 'Quiero cotizar ahora'],
+    };
+  }
+
+  if (/(proyecto|portafolio|ejemplo|lub|futbol|profemapre|clash)/.test(msg)) {
+    return {
+      reply:
+        'Podés explorar casos reales en la sección Proyectos: LUB Scouting (analítica deportiva), Fútbol en la Piel (e-commerce), ProfeMapre (EdTech) y Dashboard Competitivo (API REST).',
+      suggestions: ['Ir a Proyectos', '¿Qué servicios ofrecés?', 'Quiero cotizar ahora'],
+      action: 'scroll_projects',
+    };
+  }
+
+  if (/(servicio|haces|tecnologia|stack|sql|ecommerce|web app|edtech|robotica)/.test(msg)) {
+    return {
+      reply:
+        'Desarrollo Web Apps Full-Stack (Next.js, TypeScript, Node.js), Bases de Datos SQL / Firestore, tiendas E-commerce de alta conversión, plataformas EdTech y despliegues en Google Cloud Run o Vercel.',
+      suggestions: ['Ver proyectos reales', 'Consultar presupuesto', 'Quiero cotizar ahora'],
+    };
+  }
+
+  if (/(contacto|hablar|reunion|agendar|contratar|empezar|iniciar|whatsapp|mail|correo)/.test(msg)) {
+    return {
+      reply:
+        '¡Genial! Podés completar el formulario de contacto acá abajo con tu nombre, correo y detalles del proyecto. Matías (Mapre) te responde personalmente en menos de 24 horas hábiles.',
+      suggestions: ['Ir al formulario', 'Consultar presupuesto'],
+      action: 'scroll_contact',
+    };
+  }
+
+  if (/(quien|matias|mapre|uruguay|experiencia|utu|profe)/.test(msg)) {
+    return {
+      reply:
+        'Matías Prestes (Mapre) es docente de Informática en UTU y Secundaria en Uruguay con más de 10 años de experiencia y desarrollador Full-Stack con +80 repositorios en GitHub.',
+      suggestions: ['¿Qué servicios ofrecés?', 'Ver proyectos reales', 'Quiero cotizar ahora'],
+    };
+  }
+
+  return {
+    reply:
+      '¡Hola! Soy el asistente de Mapre. Puedo contarte sobre servicios (Web Apps, E-commerce, SQL, EdTech), proyectos reales, plazos o presupuestos. ¿Qué estás buscando construir?',
+    suggestions: ['¿Qué servicios ofrecés?', 'Consultar presupuesto', 'Quiero cotizar ahora'],
+  };
+}
+
+app.post('/api/chat', async (req, res) => {
+  const raw = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
+  if (!raw || raw.length > 600) {
+    return res.status(400).json({ error: 'Escribí un mensaje de hasta 600 caracteres.' });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (apiKey) {
+    try {
+      const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
+      const contents = [
+        ...history
+          .filter((h) => h && (h.role === 'user' || h.role === 'model') && typeof h.text === 'string')
+          .map((h) => ({ role: h.role, parts: [{ text: h.text.slice(0, 600) }] })),
+        { role: 'user', parts: [{ text: raw }] },
+      ];
+
+      const geminiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: MAPRE_SYSTEM_PROMPT }] },
+            contents,
+            generationConfig: { maxOutputTokens: 220, temperature: 0.5 },
+          }),
+        }
+      );
+
+      if (geminiRes.ok) {
+        const data = await geminiRes.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (text) {
+          return res.json({
+            reply: text,
+            suggestions: ['Ver proyectos reales', 'Consultar presupuesto', 'Quiero cotizar ahora'],
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('Gemini chat fallback triggered:', err instanceof Error ? err.message : err);
+    }
+  }
+
+  return res.json(getLocalMapreReply(raw));
+});
+
 const port = Number(process.env.PORT) || 8080;
 const host = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 
