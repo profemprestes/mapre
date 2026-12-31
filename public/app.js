@@ -42,10 +42,99 @@ function observeReveal(el) {
   }
 }
 
+function createProjectPreview(project) {
+  const preview = document.createElement('div');
+  preview.className = 'project-preview';
+  preview.setAttribute('aria-hidden', 'true');
+
+  const topbar = document.createElement('div');
+  topbar.className = 'preview-topbar';
+  const dots = document.createElement('div');
+  dots.className = 'preview-dots';
+  dots.innerHTML = '<span></span><span></span><span></span>';
+  const badge = document.createElement('span');
+  badge.className = 'preview-badge';
+  badge.textContent = project.category;
+  topbar.append(dots, badge);
+
+  const canvas = document.createElement('div');
+  canvas.className = 'preview-canvas';
+
+  if (project.id === 'lub-scouting-web') {
+    const bars = document.createElement('div');
+    bars.className = 'preview-bars';
+    const heights = [
+      { h: '48%', cls: '' },
+      { h: '82%', cls: 'is-accent' },
+      { h: '64%', cls: '' },
+      { h: '94%', cls: 'is-hot' },
+      { h: '72%', cls: 'is-accent' },
+    ];
+    for (const b of heights) {
+      const bar = document.createElement('div');
+      bar.className = `preview-bar ${b.cls}`.trim();
+      bar.style.height = b.h;
+      bars.append(bar);
+    }
+    canvas.append(bars);
+  } else if (project.id === 'futbol-en-la-piel') {
+    const shop = document.createElement('div');
+    shop.className = 'preview-shop';
+    const jersey = document.createElement('div');
+    jersey.className = 'preview-jersey';
+    jersey.textContent = '10';
+    const lines = document.createElement('div');
+    lines.className = 'preview-lines';
+    const l1 = document.createElement('div');
+    l1.className = 'preview-line w-80';
+    const l2 = document.createElement('div');
+    l2.className = 'preview-line w-55';
+    const chip = document.createElement('span');
+    chip.className = 'preview-cta-chip';
+    chip.textContent = 'Comprar ahora';
+    lines.append(l1, l2, chip);
+    shop.append(jersey, lines);
+    canvas.append(shop);
+  } else if (project.id === 'profemapre-edtech') {
+    const code = document.createElement('div');
+    code.className = 'preview-code';
+    code.innerHTML =
+      '<div><span class="code-kw">SELECT</span> alumno, proyecto <span class="code-kw">FROM</span> utu_2026</div>' +
+      '<div><span class="code-kw">WHERE</span> modulo = <span class="code-hl">\'Robótica &amp; SQL\'</span>;</div>' +
+      '<div><span class="code-kw">ORDER BY</span> progreso <span class="code-kw">DESC</span>;</div>';
+    canvas.append(code);
+  } else {
+    const kpis = document.createElement('div');
+    kpis.className = 'preview-kpis';
+    const items = [
+      { v: '64.2%', l: 'Win Rate' },
+      { v: '3.1', l: 'Elixir Avg' },
+      { v: 'Top 5%', l: 'Ranking' },
+    ];
+    for (const item of items) {
+      const box = document.createElement('div');
+      box.className = 'preview-kpi';
+      const strong = document.createElement('strong');
+      strong.textContent = item.v;
+      const span = document.createElement('span');
+      span.textContent = item.l;
+      box.append(strong, span);
+      kpis.append(box);
+    }
+    canvas.append(kpis);
+  }
+
+  preview.append(topbar, canvas);
+  return preview;
+}
+
 function createProjectCard(project) {
   const article = document.createElement('article');
   article.className = 'project-card reveal-item';
-  article.style.setProperty('--card-accent', project.accentColor || '#3B82F6');
+
+  const preview = createProjectPreview(project);
+  const body = document.createElement('div');
+  body.className = 'project-body';
 
   const top = document.createElement('div');
 
@@ -90,7 +179,8 @@ function createProjectCard(project) {
   openBtn.addEventListener('click', () => openProjectDialog(project));
 
   footer.append(tagsWrap, openBtn);
-  article.append(top, footer);
+  body.append(top, footer);
+  article.append(preview, body);
   observeReveal(article);
   return article;
 }
