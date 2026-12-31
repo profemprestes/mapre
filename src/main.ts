@@ -13,10 +13,19 @@ if (footerCanvasWrap) {
   initFooterWave(footerCanvasWrap);
 }
 
-// 2. Two-state Light/Dark Theme Toggle
+// 2. Two-state Light/Dark Theme Toggle + Browser Toolbar (theme-color) Sync
 const colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 const themeToggleBtn = document.getElementById('theme-toggle');
 const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function syncThemeColorMeta() {
+  if (!themeColorMeta || !colorSchemeMeta) return;
+  const dark =
+    colorSchemeMeta.content === 'dark' ||
+    (colorSchemeMeta.content === 'light dark' && systemDarkQuery.matches);
+  themeColorMeta.content = dark ? '#0b111a' : '#1e3957';
+}
 
 function applyStoredTheme() {
   if (!colorSchemeMeta) return;
@@ -25,7 +34,11 @@ function applyStoredTheme() {
   } catch {
     // Ignore storage errors
   }
+  syncThemeColorMeta();
 }
+
+syncThemeColorMeta();
+systemDarkQuery.addEventListener('change', syncThemeColorMeta);
 
 themeToggleBtn?.addEventListener('click', () => {
   if (!colorSchemeMeta) return;
@@ -52,6 +65,7 @@ themeToggleBtn?.addEventListener('click', () => {
   } catch {
     colorSchemeMeta.content = target;
   }
+  syncThemeColorMeta();
 });
 
 window.addEventListener('storage', (e) => {

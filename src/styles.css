@@ -1,5 +1,7 @@
 :root {
   color-scheme: light dark;
+  accent-color: #ff4136;
+  scrollbar-color: light-dark(#1e3957, #add8e6) light-dark(#f1f5f9, #0b111a);
 
   /* MAPRE Digital Palette (Light + Dark) */
   --background: light-dark(#f9f9f9, #0b111a);
@@ -116,6 +118,11 @@ body {
   color: var(--muted-foreground);
 }
 
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
 /* Header & Nav */
 .site-header {
   position: sticky;
@@ -123,6 +130,7 @@ body {
   z-index: 40;
   background: var(--header-bg);
   backdrop-filter: blur(12px);
+  border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border);
 }
 
