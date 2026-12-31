@@ -8,3 +8,9 @@ upload/
 .npm/
 .bun/
 dist/
+.gradle/
+.bashrc
+.bash_logout
+.gitconfig
+.profile
+profemprestes/
