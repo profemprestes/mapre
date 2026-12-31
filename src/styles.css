@@ -678,10 +678,37 @@ body {
 }
 
 .showcase-reel {
-  padding: 2rem;
+  padding: 1.5rem;
   display: grid;
   gap: 1.5rem;
   justify-items: start;
+}
+
+.showcase-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #1e3957 0%, #0b111a 85%);
+  border: 1px solid var(--border);
+}
+
+.showcase-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.showcase-3d-caption {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 1rem;
+  pointer-events: none;
+}
+
+.showcase-3d-caption .mono-label {
+  color: #add8e6;
 }
 
 .reel-grid {

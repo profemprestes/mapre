@@ -3,6 +3,7 @@ import * as THREE from 'three';
 export interface TerrainHandle {
   mesh: THREE.Mesh;
   stars: THREE.Points;
+  dataNodes: THREE.InstancedMesh;
   uniforms: {
     uTime: { value: number };
     uFogNear: { value: number };
@@ -11,6 +12,7 @@ export interface TerrainHandle {
     uColorFar: { value: THREE.Color };
     uBgColor: { value: THREE.Color };
   };
+  updateNodes: (time: number) => void;
   dispose: () => void;
 }
 
@@ -114,7 +116,6 @@ export function createTerrain(isMobile: boolean): TerrainHandle {
     uTime: { value: 0 },
     uFogNear: { value: 40.0 },
     uFogFar: { value: 120.0 },
-    // MAPRE colors: crimson red (#ff4136) near -> sky blue (#add8e6) far over deep navy (#0b111a)
     uColorNear: { value: new THREE.Color('#ff4136') },
     uColorFar: { value: new THREE.Color('#add8e6') },
     uBgColor: { value: new THREE.Color('#0b111a') },
@@ -132,7 +133,7 @@ export function createTerrain(isMobile: boolean): TerrainHandle {
   const mesh = new THREE.Mesh(geometry, material);
   mesh.position.set(0, -2.5, -55);
 
-  // Starfield of 1,200 points above the horizon
+  // Starfield of 1,200 data points above the horizon
   const starCount = 1200;
   const starPositions = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i++) {
@@ -146,19 +147,70 @@ export function createTerrain(isMobile: boolean): TerrainHandle {
     color: 0xadd8e6,
     size: 0.35,
     transparent: true,
-    opacity: 0.75,
+    opacity: 0.78,
   });
   const stars = new THREE.Points(starGeo, starMat);
+
+  // Floating 3D Data-Pixel Cubes (echoing the MAPRE isotipo pixel motif)
+  const nodeCount = isMobile ? 24 : 44;
+  const nodeGeo = new THREE.BoxGeometry(0.65, 0.65, 0.65);
+  const nodeMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.75,
+  });
+  const dataNodes = new THREE.InstancedMesh(nodeGeo, nodeMat, nodeCount);
+
+  const nodeSeeds: { x: number; y: number; z: number; speed: number; phase: number }[] = [];
+  const dummy = new THREE.Object3D();
+  const blueCol = new THREE.Color('#add8e6');
+  const redCol = new THREE.Color('#ff4136');
+
+  for (let i = 0; i < nodeCount; i++) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const seed = {
+      x: side * (5 + Math.random() * 22),
+      y: 0.5 + Math.random() * 11,
+      z: -15 - Math.random() * 75,
+      speed: 0.4 + Math.random() * 0.8,
+      phase: Math.random() * Math.PI * 2,
+    };
+    nodeSeeds.push(seed);
+    dataNodes.setColorAt(i, i % 3 === 0 ? redCol : blueCol);
+  }
+  if (dataNodes.instanceColor) dataNodes.instanceColor.needsUpdate = true;
+
+  const updateNodes = (time: number) => {
+    for (let i = 0; i < nodeCount; i++) {
+      const s = nodeSeeds[i];
+      const zLoop = ((s.z + time * 8.0 * s.speed) % 80) - 80;
+      dummy.position.set(
+        s.x,
+        s.y + Math.sin(time * 1.4 + s.phase) * 0.6,
+        zLoop
+      );
+      dummy.rotation.set(time * 0.6 + s.phase, time * 0.8, 0);
+      dummy.updateMatrix();
+      dataNodes.setMatrixAt(i, dummy.matrix);
+    }
+    dataNodes.instanceMatrix.needsUpdate = true;
+  };
+  updateNodes(0);
 
   return {
     mesh,
     stars,
+    dataNodes,
     uniforms,
+    updateNodes,
     dispose: () => {
       geometry.dispose();
       material.dispose();
       starGeo.dispose();
       starMat.dispose();
+      nodeGeo.dispose();
+      nodeMat.dispose();
     },
   };
 }

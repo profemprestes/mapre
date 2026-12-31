@@ -1,4 +1,5 @@
 import { initTerrainScene } from './scene.ts';
+import { initShowcase3D } from './showcase3d.ts';
 
 // 1. WebGL Terrain Scenes (Hero + Footer)
 const heroCanvasWrap = document.getElementById('hero-canvas-wrap');
@@ -117,21 +118,28 @@ if (drawer && drawerOpenBtn && drawerCloseBtn && drawerScroller && drawerSheet) 
   });
 }
 
-// 4. Showcase Play Toggle (No muted autoplay)
+// 4. Showcase Play Toggle + Interactive 3D Architecture Explorer
 const showcasePoster = document.getElementById('showcase-poster');
 const showcaseReel = document.getElementById('showcase-reel');
+const showcase3dStage = document.getElementById('showcase-3d-stage');
 const showcasePlay = document.getElementById('showcase-play');
 const showcaseClose = document.getElementById('showcase-close');
+let disposeShowcase3D: (() => void) | null = null;
 
 showcasePlay?.addEventListener('click', () => {
   if (showcasePoster && showcaseReel) {
     showcasePoster.hidden = true;
     showcaseReel.hidden = false;
+    if (showcase3dStage && !disposeShowcase3D) {
+      disposeShowcase3D = initShowcase3D(showcase3dStage);
+    }
   }
 });
 
 showcaseClose?.addEventListener('click', () => {
   if (showcasePoster && showcaseReel) {
+    disposeShowcase3D?.();
+    disposeShowcase3D = null;
     showcaseReel.hidden = true;
     showcasePoster.hidden = false;
   }

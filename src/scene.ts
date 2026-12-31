@@ -36,9 +36,10 @@ export function initTerrainScene(container: HTMLElement, tiltDown = false): () =
   const terrain = createTerrain(isMobile);
   scene.add(terrain.mesh);
   scene.add(terrain.stars);
+  scene.add(terrain.dataNodes);
 
   const sun = createSun();
-  scene.add(sun.mesh);
+  scene.add(sun.group);
 
   const post = createPostPipeline(renderer, scene, camera, width, height, isMobile);
 
@@ -46,7 +47,6 @@ export function initTerrainScene(container: HTMLElement, tiltDown = false): () =
   let isTabHidden = document.hidden;
   let rafId = 0;
 
-  // Scroll velocity & pointer steering
   let targetSpeed = 1.0;
   let currentSpeed = 1.0;
   let lastScrollY = window.scrollY;
@@ -109,15 +109,16 @@ export function initTerrainScene(container: HTMLElement, tiltDown = false): () =
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
-    // Sun bands always scroll slowly even under reduced motion
     elapsedSun += dt * 0.15;
     sun.uniforms.uTime.value = elapsedSun;
+    sun.update(now * 0.001, prefersReducedMotion);
 
     if (!prefersReducedMotion) {
       currentSpeed += (targetSpeed - currentSpeed) * 0.05;
       targetSpeed += (1.0 - targetSpeed) * 0.04;
       elapsedTerrain += dt * currentSpeed;
       terrain.uniforms.uTime.value = elapsedTerrain;
+      terrain.updateNodes(elapsedTerrain);
 
       const sway = Math.sin((now / 1000) * ((Math.PI * 2) / 7)) * 1.5;
       currentSteer += (pointerX * 2.0 - currentSteer) * 0.06;
