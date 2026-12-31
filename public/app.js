@@ -7,6 +7,110 @@ const form = document.getElementById('inquiry-form');
 const submitBtn = document.getElementById('submit-btn');
 const formStatus = document.getElementById('form-status');
 
+// Two-state color-scheme toggle per Modern Web Guidance
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const themeToggleBtn = document.getElementById('theme-toggle');
+const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyStoredTheme() {
+  try {
+    colorSchemeMeta.content = localStorage.getItem('color-scheme') ?? 'light dark';
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+themeToggleBtn?.addEventListener('click', () => {
+  const systemPref = systemDarkQuery.matches ? 'dark' : 'light';
+  let current = systemPref;
+  try {
+    const stored = localStorage.getItem('color-scheme');
+    if (stored === 'light' || stored === 'dark') current = stored;
+  } catch {
+    if (colorSchemeMeta.content === 'light' || colorSchemeMeta.content === 'dark') {
+      current = colorSchemeMeta.content;
+    }
+  }
+
+  const target = current === 'dark' ? 'light' : 'dark';
+  try {
+    if (target === systemPref) {
+      localStorage.removeItem('color-scheme');
+      colorSchemeMeta.content = 'light dark';
+    } else {
+      localStorage.setItem('color-scheme', target);
+      colorSchemeMeta.content = target;
+    }
+  } catch {
+    colorSchemeMeta.content = target;
+  }
+});
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'color-scheme') applyStoredTheme();
+});
+
+// Mobile Navigation Drawer (<dialog> + scroll-snap + IntersectionObserver)
+const drawer = document.getElementById('mobile-drawer');
+const drawerOpenBtn = document.getElementById('drawer-open');
+const drawerCloseBtn = document.getElementById('drawer-close');
+const drawerScroller = drawer?.querySelector('.Drawer-scroller');
+const drawerSheet = drawer?.querySelector('.Drawer-sheet');
+
+if (drawer && drawerOpenBtn && drawerCloseBtn && drawerScroller && drawerSheet) {
+  const openDrawer = async () => {
+    drawer.showModal();
+    if (!CSS.supports('scroll-initial-target', 'nearest')) {
+      drawerScroller.scrollTo({ left: drawerScroller.offsetWidth, behavior: 'instant' });
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+    drawerScroller.scrollTo({ left: 0, behavior: 'auto' });
+  };
+
+  const closeDrawer = () => {
+    drawerScroller.scrollTo({ left: drawerScroller.offsetWidth, behavior: 'auto' });
+  };
+
+  const visibleThreshold = 1 / Math.max(window.innerWidth, 1);
+  const drawerObserver = new IntersectionObserver(
+    (entries) => {
+      const entry = entries.at(-1);
+      if (!entry) return;
+      if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+        drawer.close();
+        drawerOpenBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (entry.intersectionRatio === 1) {
+        drawerOpenBtn.setAttribute('aria-expanded', 'true');
+      }
+    },
+    { root: drawer, threshold: [visibleThreshold, 1] }
+  );
+  drawerObserver.observe(drawerSheet);
+
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    drawerScroller.addEventListener('scroll', () => {
+      const ratio = 1 - drawerScroller.scrollLeft / Math.max(drawerSheet.offsetWidth, 1);
+      drawer.style.setProperty('--drawer-backdrop', String(Math.max(0, Math.min(1, ratio))));
+    });
+  }
+
+  drawerOpenBtn.addEventListener('click', openDrawer);
+  drawerCloseBtn.addEventListener('click', closeDrawer);
+  drawer.addEventListener('click', (event) => {
+    if (!drawerSheet.contains(event.target)) closeDrawer();
+  });
+  drawer.addEventListener('cancel', (event) => {
+    if (event.cancelable) {
+      event.preventDefault();
+      closeDrawer();
+    }
+  });
+  drawerSheet.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
+  });
+}
+
 let allProjects = [];
 let activeFilter = 'Todos';
 
