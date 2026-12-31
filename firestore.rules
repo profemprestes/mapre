@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection projects (ID: slug) -> title: string (<= 120), client: string (<= 100), category: string (<= 40), year: string (<= 10), summary: string (<= 300), challenge: string (<= 600), outcome: string (<= 300), tags: list (<= 10), accentColor: string (<= 20), order: number
+//   Collection inquiries (ID: auto) -> name: string (<= 100), email: string (<= 150), projectType: string (<= 60), budget: string (<= 60), message: string (<= 2000), createdAt: string (<= 40), status: string (<= 20)
+// Access Matrix:
+//   Collection projects -> get/list: public (read-only portfolio showcase); create/update/delete: server-only (Admin SDK)
+//   Collection inquiries -> get/list/create/update/delete: server-only (Admin SDK, protects client PII)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /projects/{projectId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get, list, create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

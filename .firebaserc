@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "eighth-monolith-tm2sj",
+    "production": "eighth-monolith-tm2sj"
+  }
+}

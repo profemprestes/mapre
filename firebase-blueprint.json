@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Portfolio Project",
+      "description": "Showcase project displayed on the Mapre portfolio landing page",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Project title",
+          "maxLength": 120
+        },
+        "client": {
+          "type": "string",
+          "description": "Client or brand name",
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "description": "Project discipline category",
+          "maxLength": 40
+        },
+        "year": {
+          "type": "string",
+          "description": "Delivery year",
+          "maxLength": 10
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short project summary",
+          "maxLength": 300
+        },
+        "challenge": {
+          "type": "string",
+          "description": "Problem solved for the client",
+          "maxLength": 600
+        },
+        "outcome": {
+          "type": "string",
+          "description": "Measurable impact and results",
+          "maxLength": 300
+        },
+        "tags": {
+          "type": "array",
+          "description": "Technology or capability tags"
+        },
+        "accentColor": {
+          "type": "string",
+          "description": "Hex accent color for the project card",
+          "maxLength": 20
+        },
+        "liveUrl": {
+          "type": "string",
+          "description": "Public demo or repository URL",
+          "maxLength": 300
+        },
+        "order": {
+          "type": "number",
+          "description": "Display sort order"
+        }
+      },
+      "required": ["title", "client", "category", "year", "summary", "challenge", "outcome", "order"]
+    },
+    "Inquiry": {
+      "title": "Client Inquiry",
+      "description": "Potential client lead submitted via the landing page contact form",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Client full name",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Client contact email",
+          "maxLength": 150
+        },
+        "projectType": {
+          "type": "string",
+          "description": "Selected project type",
+          "maxLength": 60
+        },
+        "budget": {
+          "type": "string",
+          "description": "Estimated budget range",
+          "maxLength": 60
+        },
+        "message": {
+          "type": "string",
+          "description": "Project scope and details",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO 8601 creation timestamp",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "description": "Lead triage status",
+          "maxLength": 20
+        }
+      },
+      "required": ["name", "email", "projectType", "budget", "message", "createdAt", "status"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Public portfolio showcase projects"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Private client inquiries submitted through the backend API"
+    }
+  }
+}

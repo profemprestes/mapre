@@ -1,0 +1,9 @@
+node_modules/
+.env*
+upload/
+.gemini/
+.cache/
+.config/
+.local/
+.npm/
+.bun/
