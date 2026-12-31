@@ -1,5 +1,12 @@
 import * as THREE from 'three';
 
+function isDarkTheme(): boolean {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  if (meta?.content === 'dark') return true;
+  if (meta?.content === 'light') return false;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
 export function initShowcase3D(container: HTMLElement): () => void {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -12,7 +19,7 @@ export function initShowcase3D(container: HTMLElement): () => void {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   const width = container.clientWidth || 640;
-  const height = container.clientHeight || 360;
+  const height = container.clientHeight || 260;
   renderer.setSize(width, height);
   renderer.domElement.className = 'showcase-3d-canvas';
   renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -25,34 +32,46 @@ export function initShowcase3D(container: HTMLElement): () => void {
   const cluster = new THREE.Group();
   scene.add(cluster);
 
-  // Central wireframe icosahedron (Full-Stack Core)
   const coreGeo = new THREE.IcosahedronGeometry(1.35, 1);
   const coreMat = new THREE.MeshBasicMaterial({
     color: 0xadd8e6,
     wireframe: true,
     transparent: true,
-    opacity: 0.75,
+    opacity: 0.78,
   });
   const core = new THREE.Mesh(coreGeo, coreMat);
   cluster.add(core);
 
-  // Orbital MAPRE red ring
   const ringGeo = new THREE.TorusGeometry(2.2, 0.05, 12, 64);
   const ringMat = new THREE.MeshBasicMaterial({ color: 0xff4136 });
   const ring = new THREE.Mesh(ringGeo, ringMat);
   ring.rotation.x = Math.PI / 3;
   cluster.add(ring);
 
-  // 4 satellite cubes representing Web Apps, SQL, E-commerce, EdTech
   const satGeo = new THREE.BoxGeometry(0.45, 0.45, 0.45);
-  const satBlueMat = new THREE.MeshBasicMaterial({ color: 0xadd8e6, wireframe: true });
+  const satPrimaryMat = new THREE.MeshBasicMaterial({ color: 0xadd8e6, wireframe: true });
   const satRedMat = new THREE.MeshBasicMaterial({ color: 0xff4136, wireframe: true });
   const sats: THREE.Mesh[] = [];
   for (let i = 0; i < 4; i++) {
-    const m = new THREE.Mesh(satGeo, i % 2 === 0 ? satBlueMat : satRedMat);
+    const m = new THREE.Mesh(satGeo, i % 2 === 0 ? satPrimaryMat : satRedMat);
     cluster.add(m);
     sats.push(m);
   }
+
+  const applyThemeColors = () => {
+    const dark = isDarkTheme();
+    coreMat.color.set(dark ? '#add8e6' : '#1e3957');
+    satPrimaryMat.color.set(dark ? '#add8e6' : '#1e3957');
+  };
+  applyThemeColors();
+
+  const metaEl = document.querySelector('meta[name="color-scheme"]');
+  const metaObserver = new MutationObserver(applyThemeColors);
+  if (metaEl) {
+    metaObserver.observe(metaEl, { attributes: true, attributeFilter: ['content'] });
+  }
+  const sysQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  sysQuery.addEventListener('change', applyThemeColors);
 
   let pointerX = 0;
   let pointerY = 0;
@@ -65,7 +84,7 @@ export function initShowcase3D(container: HTMLElement): () => void {
 
   const onResize = () => {
     const w = container.clientWidth || 640;
-    const h = container.clientHeight || 360;
+    const h = container.clientHeight || 260;
     camera.aspect = w / Math.max(h, 1);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
@@ -106,6 +125,8 @@ export function initShowcase3D(container: HTMLElement): () => void {
   return () => {
     cancelAnimationFrame(rafId);
     observer.disconnect();
+    metaObserver.disconnect();
+    sysQuery.removeEventListener('change', applyThemeColors);
     container.removeEventListener('pointermove', onMove);
     window.removeEventListener('resize', onResize);
     coreGeo.dispose();
@@ -113,7 +134,7 @@ export function initShowcase3D(container: HTMLElement): () => void {
     ringGeo.dispose();
     ringMat.dispose();
     satGeo.dispose();
-    satBlueMat.dispose();
+    satPrimaryMat.dispose();
     satRedMat.dispose();
     renderer.dispose();
     renderer.domElement.remove();

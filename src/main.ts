@@ -1,15 +1,16 @@
-import { initTerrainScene } from './scene.ts';
+import { initHeroNetwork } from './heroNetwork.ts';
+import { initFooterWave } from './footerWave.ts';
 import { initShowcase3D } from './showcase3d.ts';
 
-// 1. WebGL Terrain Scenes (Hero + Footer)
+// 1. Theme-aware Three.js Scenes (Hero Data Network + Footer Topological Wave)
 const heroCanvasWrap = document.getElementById('hero-canvas-wrap');
 if (heroCanvasWrap) {
-  initTerrainScene(heroCanvasWrap, false);
+  initHeroNetwork(heroCanvasWrap);
 }
 
 const footerCanvasWrap = document.getElementById('footer-canvas-wrap');
 if (footerCanvasWrap) {
-  initTerrainScene(footerCanvasWrap, true);
+  initFooterWave(footerCanvasWrap);
 }
 
 // 2. Two-state Light/Dark Theme Toggle

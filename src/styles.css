@@ -389,15 +389,16 @@ body {
   font-size: 0.9rem;
 }
 
-/* 1. Hero WebGL Stage */
+/* 1. Hero WebGL Stage (Theme-aware Data Network) */
 .hero-stage {
   position: relative;
   min-height: calc(100svh - 72px);
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 60%, #1e3957 0%, #0b111a 75%);
-  color: #f8fafc;
+  background: var(--background);
+  color: var(--foreground);
+  border-bottom: 1px solid var(--border);
 }
 
 .canvas-backdrop {
@@ -408,8 +409,8 @@ body {
 
 .canvas-backdrop.webgl-fallback {
   background:
-    radial-gradient(circle 420px at 50% 45%, rgba(173, 216, 230, 0.25), transparent 70%),
-    linear-gradient(180deg, #0b111a 0%, #1e3957 60%, #0b111a 100%);
+    radial-gradient(circle 420px at 50% 45%, light-dark(rgba(173, 216, 230, 0.4), rgba(59, 130, 246, 0.2)), transparent 70%),
+    var(--background);
 }
 
 .webgl-canvas {
@@ -438,14 +439,15 @@ body {
   gap: 0.75rem;
   padding: 0.35rem 1rem 0.35rem 0.35rem;
   border-radius: 999px;
-  background: rgba(11, 17, 26, 0.78);
-  border: 1px solid rgba(173, 216, 230, 0.35);
+  background: light-dark(rgba(255, 255, 255, 0.86), rgba(11, 17, 26, 0.82));
+  border: 1px solid var(--border);
   backdrop-filter: blur(8px);
   margin-bottom: 1.5rem;
+  box-shadow: 0 4px 16px var(--shadow-color);
 }
 
 .hero-author-pill .mono-label {
-  color: #e2e8f0;
+  color: var(--foreground);
 }
 
 .hero-mini-avatar {
@@ -454,7 +456,7 @@ body {
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
-  border: 1.5px solid #add8e6;
+  border: 1.5px solid var(--accent);
 }
 
 .hero-display {
@@ -467,7 +469,13 @@ body {
   font-style: italic;
   transform: skewX(-8deg);
   letter-spacing: 0.02em;
-  background: linear-gradient(90deg, #f8fafc 0%, #add8e6 35%, #ff4136 65%, #f8fafc 100%);
+  background: linear-gradient(
+    90deg,
+    light-dark(#1e3957, #f8fafc) 0%,
+    light-dark(#2b6cb0, #add8e6) 35%,
+    #ff4136 65%,
+    light-dark(#1e3957, #f8fafc) 100%
+  );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -489,8 +497,8 @@ body {
   margin: 0 0 2rem;
   max-width: 52ch;
   font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  color: #e2e8f0;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  color: var(--foreground);
+  font-weight: 600;
 }
 
 .hero-actions {
@@ -690,7 +698,7 @@ body {
   height: 260px;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: radial-gradient(circle at 50% 50%, #1e3957 0%, #0b111a 85%);
+  background: var(--secondary);
   border: 1px solid var(--border);
 }
 
@@ -708,7 +716,7 @@ body {
 }
 
 .showcase-3d-caption .mono-label {
-  color: #add8e6;
+  color: var(--foreground);
 }
 
 .reel-grid {
@@ -1235,12 +1243,12 @@ body {
   object-fit: cover;
 }
 
-/* 6. Footer Terrain Stage + Contact Form */
+/* 6. Footer Wave Stage + Contact Form */
 .footer-terrain-stage {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #1e3957 0%, #0b111a 80%);
-  color: #f8fafc;
+  background: var(--secondary);
+  color: var(--foreground);
   padding-block: clamp(4rem, 8vw, 6.5rem);
 }
 
@@ -1257,7 +1265,7 @@ body {
 }
 
 .footer-terrain-stage .mono-label {
-  color: #add8e6;
+  color: var(--accent);
 }
 
 .footer-cta-title {
@@ -1267,11 +1275,11 @@ body {
   font-size: clamp(2.2rem, 4.5vw, 3.4rem);
   font-style: italic;
   transform: skewX(-6deg);
-  color: #ffffff;
+  color: var(--foreground);
 }
 
 .contact-intro p {
-  color: #cbd5e1;
+  color: var(--muted-foreground);
   max-width: 48ch;
 }
 
